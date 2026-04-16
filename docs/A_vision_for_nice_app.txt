@@ -1,0 +1,73 @@
+### 🎯 Big-picture roadmap
+
+| Phase                        | Goal                                 | Key deliverables                                                                |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
+| **0. Environment boot-up**   | Local dev & repo ready               | Vite/Next skeleton, Tailwind + shadcn/ui installed, Lunch Pet component mounted |
+| **1. Core loop MVP**         | Ship a functional lunch-tracking pet | State logic, localStorage persistence, 4-hour hunger timer, responsive UI       |
+| **2. Delight layer**         | Make it feel like a Tamagotchi       | Pet mood sprites (happy / hungry / sleeping), bounce animation, subtle sound FX |
+| **3. Notifications**         | Reach the user off-tab               | Web Push opt-in, “Time to eat!” push at 4 h, mute window in user settings       |
+| **4. Cloud sync (optional)** | Multi-device continuity              | Supabase table: `user_lunches`, silent auth, optimistic sync on feed action     |
+| **5. Public release**        | Beta for friends & testers           | Vercel deploy, feedback form, basic analytics                                   |
+
+---
+
+### 🛠️ Sprint 0 – Setup checklist
+
+1. **Create repo** (GitHub trunk → `main` branch).
+2. `npm create vite@latest lunch-pet && cd lunch-pet`.
+3. Add Tailwind (`npx tailwindcss init -p`) & shadcn/ui.
+4. Copy the `LunchPetApp.tsx` file from the canvas into `src/components/`.
+5. Import the component in `App.tsx` and confirm local dev (`npm run dev`).
+
+*Tip:* use a *feature branch* `feature/pet-core-loop` to keep PRs tight.
+
+---
+
+### 🥇 Sprint 1 – Core loop tasks
+
+| Task                                | Acceptance criteria                            |
+| ----------------------------------- | ---------------------------------------------- |
+| Hook up **localStorage**            | Reloading the page preserves last-lunch time   |
+| Implement **interval checker**      | Pet switches to “hungry” exactly at 4 h ±1 min |
+| Add **basic routing**               | `/` = pet; `/settings` = stub page             |
+| Protect against **multiple clicks** | Feeding twice in <1 min is ignored (debounce)  |
+| Unit tests (Vitest)                 | 90 %+ coverage on time-calc utils              |
+
+Estimate: **1–2 days** solo dev.
+
+---
+
+### ✨ Sprint 2 – Delight layer
+
+* Replace 🍔/🐱 emojis with SVG sprites (happy, hungry, sleepy).
+* Use CSS audio-context to *meow* softly when hungry.
+* Introduce a simple XP bar: +1 point per lunch; level-up confetti at 5 ×.
+* Dark-mode gradient (`from-slate-900 to-indigo-950`) for evening vibes.
+
+---
+
+### 🔔 Sprint 3 – Web push notifications
+
+1. `npm i web-push` (server) & configure VAPID keys.
+2. Service worker `push.js` registers on first load.
+3. Schedule `setTimeout` at feed-time + 4 h; reschedule on reload.
+4. Settings toggle: *Enable reminders* (default **on**).
+
+---
+
+### ☁️ Sprint 4 – Cloud sync (stretch)
+
+* **Supabase** schema
+
+  ```sql
+  create table lunches (
+    user_id uuid,
+    ate_at  timestamptz
+  );
+  ```
+* Sync on feed with optimistic UI; resolve conflicts on startup.
+* Supabase Row Level Security: each user sees only their records.
+
+---
+
+

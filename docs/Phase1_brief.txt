@@ -1,0 +1,66 @@
+• Technical Brief
+
+  1. Plain-English product summary
+     Daemonpets is a lunch-check-in pet. The user presses “I ate lunch,” the app remembers when, and the pet is happy until 4 hours pass. After that, it gets hungry.
+  2. MVP scope
+     A single-user browser app with local state, localStorage persistence, a 4-hour hungry timer, a feed button, one-minute accidental-click protection, a playful responsive UI, minimal routing, and tests for
+     time logic.
+  3. Deferred features
+     No backend, auth, Supabase, push notifications, service worker, sound, XP, confetti, analytics, cloud sync, SVG sprite system, or release/beta tooling yet.
+  4. Recommended stack
+     Vite + React + TypeScript + Tailwind + Vitest. This is the right amount of structure for a small playful app without turning it into a platform.
+  5. Suggested structure
+     src/App.tsx for routing shell, src/pages/ for screens, src/utils/lunchTime.ts for pure time logic, and colocated utility tests. No context/reducer/service layer yet.
+  6. State model
+     MVP state is just lastLunchAt: number | null plus derived now. Pet mood is derived, not stored.
+  7. Core utilities
+     getPetMood, canFeed, and formatElapsedLunchTime live in src/utils/lunchTime.ts.
+  8. Routing needs
+     / is the lunch pet. /settings is a stub page for later reminder/user preference work.
+  9. Storage approach
+     Use localStorage key daemonpets:lastLunchAt. Store a timestamp number as a string. Invalid or missing values become null.
+  10. Testing plan
+     Unit-test the pure time rules first: no lunch record, before/at 4 hours, debounce before/after 1 minute, and elapsed-time display.
+  11. Implementation roadmap
+     Milestone 1: scaffold + core loop foundation.
+     Milestone 2: polish UI states and manual edge cases.
+     Milestone 3: add sprite-like pet visuals and small animation.
+     Milestone 4: only then consider reminders.
+  12. Risks and overengineering to avoid
+     Do not add auth, backend, reducers, global stores, notification plumbing, or gamification until the core loop feels good. The biggest MVP risk is letting “cute future ideas” obscure whether the lunch pet
+     actually works.
+
+  First Milestone
+
+  Implemented the smallest useful runnable milestone: a Vite React TypeScript app with Tailwind, minimal routing, lunch timestamp storage, derived happy/hungry state, one-minute feed debounce, and utility
+  tests.
+
+  Main files added:
+
+  - package.json
+  - index.html
+  - src/App.tsx
+  - src/pages/LunchPetPage.tsx
+  - src/pages/SettingsPage.tsx
+  - src/utils/lunchTime.ts
+  - src/utils/lunchTime.test.ts
+  - C:/Users/Owner/OneDrive/Desktop/Documents/daemonpets.gitignore
+
+  Verification passed:
+
+  npm test
+  6 tests passed
+
+  npm run build
+  built successfully
+
+  The dev server is running at:
+
+  http://127.0.0.1:5173/
+
+  One note: docs/ is currently untracked and contains project notes, including the vision file. I left it alone as useful context.
+
+  Next Milestone
+
+  Next should be a narrow UI/delight pass inside the MVP: replace the text-face pet with lightweight local SVG/CSS pet states, add a gentle idle/hungry animation, and improve the “last lunch” status copy
+  without adding XP, sound, notifications, or backend work.

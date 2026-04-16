@@ -1,0 +1,274 @@
+---
+
+# 🐣 PRD — Daemonpets: Lunch Pet (MVP v1)
+
+---
+
+## 1. 📌 Product Overview
+
+**Name:** Daemonpets — Lunch Pet
+**Type:** Lightweight web app (React)
+**Core Idea:** A small digital pet that reflects whether the user has eaten recently.
+
+---
+
+## 2. 🎯 Problem Statement
+
+Users working in focused or chaotic environments often:
+
+* Forget to eat
+* Lose track of time
+* Ignore basic self-care signals
+
+Existing solutions:
+
+* Too clinical (reminder apps)
+* Too heavy (task systems)
+* Too ignorable (notifications)
+
+---
+
+## 3. 💡 Solution
+
+A **single-purpose digital pet** that:
+
+* Tracks time since last meal
+* Visually reacts to neglect
+* Encourages action through *emotional feedback*, not pressure
+
+---
+
+## 4. 🧠 Core Experience
+
+### Primary Loop
+
+```text
+User clicks “I ate lunch”
+→ timestamp saved
+→ time passes
+→ pet mood changes
+→ user notices
+→ user responds
+```
+
+---
+
+## 5. 🐾 Core Features (MVP)
+
+### 5.1 Time Tracking
+
+* Store `lastLunchAt` in localStorage
+* Update current time every ~30 seconds
+* Hunger threshold: **4 hours**
+
+---
+
+### 5.2 Mood Engine
+
+| Condition         | Mood   |
+| ----------------- | ------ |
+| No lunch recorded | hungry |
+| < 4 hours         | happy  |
+| ≥ 4 hours         | hungry |
+
+---
+
+### 5.3 Feed Action
+
+* Button: **“I ate lunch”**
+* Saves timestamp
+* Updates UI immediately
+* Debounce: **1 minute**
+
+---
+
+### 5.4 Pet Display
+
+* Central visual element
+* Shows:
+
+  * mood (happy / hungry)
+  * short text reaction
+  * time since last lunch
+
+---
+
+## 6. 🎨 Visual System (MVP)
+
+### Phase 1 (Required)
+
+Replace emoji with **static pixel sprite**
+
+States:
+
+* **Happy pet**
+* **Hungry pet**
+
+---
+
+### Visual Constraints
+
+* Pixel art style (32x32 or 64x64)
+* Same character across states
+* No redesign between moods
+* Expression/posture changes only
+
+---
+
+## 7. 🗣️ Personality System
+
+### Tone
+
+* Slightly dramatic
+* Observant
+* Playful, not judgmental
+
+---
+
+### Example Copy
+
+**Hungry:**
+
+* “it has been… a while.”
+* “i am beginning to worry.”
+
+**Happy:**
+
+* “we live.”
+* “acceptable.”
+
+---
+
+## 8. 🧩 UI Requirements
+
+### Layout
+
+* Header (navigation)
+* Main panel:
+
+  * Pet display (centered)
+  * Mood text
+  * Time since last lunch
+  * Feed button
+
+---
+
+### Pages
+
+* `/` → Pet
+* `/settings` → placeholder
+
+---
+
+## 9. ⚙️ Technical Architecture
+
+### Stack
+
+* React + TypeScript
+* Vite
+* Tailwind CSS
+* localStorage persistence
+
+---
+
+### State Flow
+
+```text
+lastLunchAt → compute mood → render UI
+```
+
+---
+
+### Key Functions
+
+* `getPetMood()`
+* `canFeed()`
+* `formatElapsedLunchTime()`
+
+---
+
+## 10. 🔔 Notifications (NOT in MVP)
+
+Planned but excluded:
+
+* Push notifications
+* Background alerts
+
+---
+
+## 11. 🚫 Non-Goals
+
+* Task management
+* Project tracking
+* AI chat interface
+* Multi-pet system
+* Cloud sync (MVP)
+
+---
+
+## 12. ✅ Success Criteria
+
+MVP is successful if:
+
+* User can log lunch easily
+* Pet reliably changes state after 4 hours
+* UI is clear and responsive
+* User feels *something* when pet is hungry 😄
+
+---
+
+## 13. 🚀 Post-MVP Roadmap
+
+### Phase 2 — Delight
+
+* Pixel animation (idle, bounce)
+* Sound effects
+* Expanded personality lines
+
+---
+
+### Phase 3 — Evolution System
+
+* AI-generated sprite variations
+* State-based visual mutation
+* Sprite caching
+
+---
+
+### Phase 4 — Notifications
+
+* Push reminders
+* Quiet hours
+* Opt-in system
+
+---
+
+## 14. 🧠 Key Design Principle
+
+> This product should feel like a companion, not a tool.
+
+If it becomes:
+
+* complex
+* noisy
+* task-heavy
+
+→ it has failed
+
+---
+
+## 15. 🐣 One-Line Product Definition
+
+> A tiny pixel creature that notices whether you’ve eaten and reacts like it cares.
+
+---
+
+## 🧷 FINAL NOTE (for your team 😄)
+
+* Do not add features during MVP
+* Do not expand scope
+* Do not redesign pet
+
+**Ship the loop first**
+
+

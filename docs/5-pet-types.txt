@@ -1,0 +1,138 @@
+---
+
+## 🐣 your pet universe (not just one pet… a *system*)
+
+don’t do:
+
+> one generic tamagotchi
+
+do:
+
+> **a small ecosystem of personality-driven creatures**
+
+because that gives people:
+
+* identity
+* choice
+* attachment
+
+---
+
+## 🐾 core pet archetypes (v1 lineup)
+
+### 1. 🐰 **The Soft Processor** (your vibe tbh)
+
+* calm, floaty, slightly dreamy
+* absorbs chaos quietly
+* reminds you gently:
+
+  > “hey… we’ve been thinking a lot. maybe eat?”
+
+visual:
+
+* round, soft edges
+* subtle glow
+* slow breathing animation
+
+---
+
+### 2. 🐸 **The Ops Goblin**
+
+* chaotic but practical
+* lives for closing loops
+* slightly judgmental but helpful
+
+lines:
+
+> “we have 12 open loops. explain yourself.” 😐
+> “okay that one? good. more of that.”
+
+visual:
+
+* jittery
+* clipboard vibes
+* messy but efficient
+
+---
+
+### 3. 🐱 **The Cozy Guardian**
+
+* protective, warm, grounding
+* doesn’t care about tasks, cares about *you*
+
+lines:
+
+> “you’ve done enough.”
+> “come back later. I’ll keep watch.”
+
+visual:
+
+* curled up
+* warm tones
+* sleepy eyes
+
+---
+
+### 4. 🐙 **The Pattern Seer**
+
+* notices connections across projects
+* weirdly insightful, occasionally cryptic
+
+lines:
+
+> “this reminds me of your GCP setup…”
+> “you’ve solved this before, differently.”
+
+visual:
+
+* multiple eyes
+* subtle shifting shapes
+* soft glitch aesthetic
+
+---
+
+### 5. 🐶 **The Hype Companion**
+
+* celebrates wins
+* keeps morale up
+* zero shame, all support
+
+lines:
+
+> “WE CLOSED A LOOP!!! 🥳”
+> “that was hard and you did it anyway”
+
+visual:
+
+* bouncy
+* bright colors
+* tail wag energy
+
+---
+
+## 🧬 evolution system (THIS is the hook)
+
+each pet can:
+
+* evolve based on your behavior
+* shift slightly in personality
+* unlock new forms
+
+example:
+
+* ignore breaks → pet looks tired
+* close tasks → pet gets brighter
+* chaotic days → pet gets messy
+
+---
+
+## 🎨 important design rule
+
+> every pet must feel like:
+> **“this understands me a little too well”**
+
+not generic cute
+not productivity robot
+
+---
+
